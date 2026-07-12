@@ -1,0 +1,204 @@
+@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  background: #0f2027;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 24px;
+  padding: clamp(24px, 5vw, 40px) clamp(20px, 5vw, 35px);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  padding: 0 20px;
+  height: 54px;
+  border-radius: 30px;
+  flex: 1;
+  min-width: 0; /* prevents overflow on small screens */
+  font-size: 16px;
+}
+
+.search input::placeholder {
+  color: #777;
+}
+
+.search button {
+  flex-shrink: 0;
+  border: 0;
+  outline: 0;
+  background: #00feba;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.search button:hover {
+  background: #00e0a4;
+}
+
+.search button:active {
+  transform: scale(0.92);
+}
+
+.search button img {
+  width: 18px;
+}
+
+.weather-icon {
+  width: clamp(120px, 35vw, 170px);
+  margin-top: 24px;
+}
+
+.weather h1.temp {
+  font-size: clamp(48px, 14vw, 80px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.weather h2.city {
+  font-size: clamp(28px, 8vw, 42px);
+  font-weight: 400;
+  margin-top: -6px;
+  opacity: 0.9;
+}
+
+.details {
+  display: flex;
+  align-items: stretch; /* forces both boxes to match height */
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px 16px;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 0; /* allows content to shrink instead of overflowing */
+}
+
+.col img {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.humidity,
+.wind {
+  font-size: clamp(
+    16px,
+    4.5vw,
+    22px
+  ); /* slightly smaller so it fits on one line */
+  font-weight: 500;
+  white-space: nowrap; /* prevents "km/h" from dropping to a new line */
+}
+
+.details .col p:last-child {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.weather {
+  display: none;
+}
+
+.error {
+  text-align: left;
+  font-size: 14px;
+  margin-top: 12px;
+  display: none;
+  color: #ff8080;
+}
+
+/* ---------- Responsive breakpoints ---------- */
+
+/* Small phones (iPhone SE, older Androids) */
+@media (max-width: 360px) {
+  .card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .search input {
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .search button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .details {
+    flex-direction: column;
+  }
+
+  .col {
+    width: 100%;
+  }
+}
+
+/* Larger tablets - keep card from stretching too wide */
+@media (min-width: 600px) {
+  .card {
+    max-width: 440px;
+  }
+}
